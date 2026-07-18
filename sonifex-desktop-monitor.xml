@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dev driver="sonifexd">
+<!--
+    There's a subset of Sonifex Desktop Monitor DM-M4I2 commands below. They were chosen as most useful for common tasks.
+    You can add, remove or modify them as long as you know what you are doing and the XML document remains valid.
+
+    Mode attribute says if command is read only, write only or read/write.
+    Values of wDuration and rDuration are defined in miliseconds.
+    Number values can be decimal or hexadecimal. Hex numbers must be used with prefix 0x
+-->
+
+    <command name="status" code="SRQ" responsecode="STA" mode="r">
+        <value name="source">
+            <!-- Ensure this list matches the monitoring command's source field -->
+            <item name="None" value="00"/>
+            <item name="TV" value="01"/>
+            <item name="STB" value="10"/>
+            <item name="PC" value="20"/>
+            <item name="Aux" value="40"/>
+            <!-- and maybe some more -->
+        </value>
+        <value name="control">
+            <!-- Ensure this list matches the control command's control field -->
+            <item name="TV" value="01"/>
+            <item name="STB" value="10"/>
+        </value>
+        <value name="muteprogrammable">
+            <!-- Ensure this list relates to the monitoring command's mute field -->
+            <item name="Unmute-Unlocked-Fixed" value="00"/>
+            <item name="Unmute-Locked-Fixed" value="40"/>
+            <item name="Mute-Unlocked-Fixed" value="80"/>
+            <item name="Mute-Locked-Fixed" value="C0"/>
+            <item name="Unmute-Unlocked-Programmable" value="02"/>
+            <item name="Unmute-Locked-Programmable" value="42"/>
+            <item name="Mute-Unlocked-Programmable" value="82"/>
+            <item name="Mute-Locked-Programmable" value="C2"/>
+            <!-- and maybe some more -->
+        </value>
+    </command>
+    <command name="version" code="VER" mode="r">
+    </command>
+    <command name="bootSoftwareVersion" code="BSV" responsecode="BOOT" mode="r">
+    </command>
+    <command name="serial" code="SER" mode="r">
+    </command>
+    <command name="unitID" code="UID" mode="r">
+    </command>
+    <!--Write only available if DIP 2 on for programming...-->
+    <command name="description" code="DES" mode="rw">
+        <value name="description"/>
+    </command>
+    <command name="control" code="CTL" mode="rw">
+        <value name="control">
+            <!-- Ensure this list matches the status command's control field -->
+            <item name="TV" value="01"/>
+            <item name="STB" value="10"/>
+        </value>
+    </command>
+    <!--Write only available if DIP 2 on for programming...-->
+    <command name="powerOnDelay" code="POD" mode="rw" min="1" max="99">
+    </command>
+    <command name="monitoring" code="MON" mode="w">
+        <value name="source">
+            <!-- Ensure this list matches the status command's source field -->
+            <item name="None" value="00"/>
+            <item name="TV" value="01"/>
+            <item name="STB" value="10"/>
+            <item name="PC" value="20"/>
+            <item name="Aux" value="40"/>
+            <!-- and maybe some more -->
+        </value>
+        <value name="mute">
+            <!-- Ensure this list relates to the status command's mute field -->
+            <item name="Unmute-Unlocked" value="00"/>
+            <item name="Unmute-Locked" value="01"/>
+            <item name="Mute-Unlocked" value="02"/>
+            <item name="Mute-Locked" value="03"/>
+            <!-- and maybe some more -->
+        </value>
+    </command>
+</dev>

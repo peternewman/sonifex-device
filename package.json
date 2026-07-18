@@ -1,31 +1,31 @@
 {
-  "name": "samsung-lfd",
-  "version": "2.0.2",
-  "description": "A Node module to control Samsung large format displays using LAN-TCP or RS-232 with JS and human friendly commands",
-  "main": "samsungd.js",
+  "name": "sonifex-device",
+  "version": "0.0.1",
+  "description": "A Node module to control Sonifex devices using serial or LAN-TCP(?) with JS and human friendly commands",
+  "main": "sonifexd.js",
   "keywords": [
-    "samsung",
-    "display",
-    "control",
-    "monitor",
-    "mdc",
-    "lfd"
+    "sonifex",
+    "device",
+    "control"
   ],
-  "author": {
-    "name": "Mariusz Czernik <mariusz@infotechnika.pl>"
-  },
+  "author": "Peter Newman",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/magik1969/samsung-lfd.git"
+    "url": "git+https://github.com/peternewman/sonifex-device.git"
   },
   "dependencies": {
     "raw-device": "1.1.x",
-    "xml2js": "^0.4.23"
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "baseline-browser-mapping": "^2.10.40",
+    "jest": "^29.7.0"
   },
   "bugs": {
-    "url": "https://github.com/magik1969/samsung-lfd/issues",
-    "email": "control@infotechnika.pl"
+    "url": "https://github.com/peternewman/sonifex-device/issues"
   },
   "license": "MIT",
-  "scripts": {}
+  "scripts": {
+    "test": "jest --silent=false"
+  }
 }
