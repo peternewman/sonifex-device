@@ -15,8 +15,19 @@
             <item name="None" value="00"/>
             <item name="TV" value="01"/>
             <item name="STB" value="10"/>
+            <item name="STB-TV" value="11"/>
             <item name="PC" value="20"/>
+            <item name="PC-TV" value="21"/>
+            <item name="PC-STB" value="30"/>
+            <item name="PC-STB-TV" value="31"/>
             <item name="Aux" value="40"/>
+            <item name="Aux-TV" value="41"/>
+            <item name="Aux-STB" value="50"/>
+            <item name="Aux-STB-TV" value="51"/>
+            <item name="Aux-PC" value="60"/>
+            <item name="Aux-PC-TV" value="61"/>
+            <item name="Aux-PC-STB" value="70"/>
+            <item name="Aux-PC-STB-TV" value="71"/>
             <!-- and maybe some more -->
         </value>
         <value name="control">
